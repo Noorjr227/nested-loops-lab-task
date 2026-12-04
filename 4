@@ -1,0 +1,65 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, marks, total;
+    double average;
+    char choice;
+
+    do {
+        // Outer do-while: Repeat program
+        // Inner do-while: Validate subjects (1-8)
+        do {
+            cout << "Enter number of subjects (1-8): ";
+            cin >> n;
+            if (n < 1 || n > 8) {
+                cout << "Invalid input. Please try again." << endl;
+            }
+        } while (n < 1 || n > 8);
+
+        total = 0;
+        int highest = -1; // Initialize to lowest possible to find max
+        int lowest = 101; // Initialize to highest possible to find min
+
+        for (int i = 1; i <= n; i++) {
+            // Read each subject and validate marks (0-100)
+            do {
+                cout << "Marks of subject " << i << " (0-100): ";
+                cin >> marks;
+                if (marks < 0 || marks > 100) {
+                    cout << "Invalid marks. Please enter between 0 and 100." << endl;
+                }
+            } while (marks < 0 || marks > 100);
+
+            total += marks;
+
+            // Extension logic for highest and lowest
+            if (marks > highest) highest = marks;
+            if (marks < lowest) lowest = marks;
+        }
+
+        // Use decimal division for accurate average
+        average = static_cast<double>(total) / n;
+
+        cout << "Total = " << total << " Average = " << average << endl;
+        cout << "Highest mark = " << highest << ", Lowest mark = " << lowest << endl;
+
+        // Determine grade
+        if (average >= 80) {
+            cout << "Grade: A" << endl;
+        } else if (average >= 60) {
+            cout << "Grade: B" << endl;
+        } else if (average >= 40) {
+            cout << "Grade: C" << endl;
+        } else {
+            cout << "Grade: F" << endl;
+        }
+
+        cout << "Check another student? (y/n): ";
+        cin >> choice;
+
+    } while (choice == 'y' || choice == 'Y');
+
+    cout << "Program ended" << endl;
+    return 0;
+}

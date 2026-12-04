@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N;
+    cout << "Enter N: ";
+    cin >> N;
+
+    cout << "Prime numbers: ";
+    
+    int num = 2;
+    while (num <= N) {
+        int isPrime = 1; // Assume prime
+        int divisor = 2; // Reset for every number
+
+        while (divisor <= (num / 2)) {
+            if (num % divisor == 0) {
+                isPrime = 0; // Found a divisor
+                break;       // No need to check further
+            }
+            divisor++;
+        }
+
+        if (isPrime == 1) {
+            cout << num << " ";
+        }
+        num++;
+    }
+    cout << endl;
+
+    return 0;
+}

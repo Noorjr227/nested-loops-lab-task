@@ -1,0 +1,69 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int choice;
+    
+    do {
+        // Display Menu
+        cout << "\n--- Mini Calculator Menu ---" << endl;
+        cout << "1. Print multiplication table" << endl;
+        cout << "2. Calculate factorial" << endl;
+        cout << "3. Check whether a number is prime" << endl;
+        cout << "4. Exit" << endl;
+        cout << "Enter your choice (1-4): ";
+        cin >> choice;
+
+        if (choice == 1) {
+            int num;
+            cout << "Enter a number for its table: ";
+            cin >> num;
+            for (int i = 1; i <= 10; i++) {
+                cout << num << " x " << i << " = " << (num * i) << endl;
+            }
+        } 
+        else if (choice == 2) {
+            int num;
+            long long fact = 1;
+            cout << "Enter a number for factorial: ";
+            cin >> num;
+            int temp = num;
+            while (temp > 1) {
+                fact *= temp;
+                temp--;
+            }
+            cout << num << "! = " << fact << endl;
+        } 
+        else if (choice == 3) {
+            int num;
+            bool isPrime = true;
+            cout << "Enter a number to check: ";
+            cin >> num;
+            
+            if (num <= 1) {
+                isPrime = false;
+            } else {
+                int i = 2;
+                while (i <= num / 2) {
+                    if (num % i == 0) {
+                        isPrime = false;
+                        break;
+                    }
+                    i++;
+                }
+            }
+            
+            if (isPrime) cout << num << " is a prime number." << endl;
+            else cout << num << " is not a prime number." << endl;
+        } 
+        else if (choice == 4) {
+            cout << "Exiting program. Goodbye!" << endl;
+        } 
+        else {
+            cout << "Invalid choice. Please enter a number between 1 and 4." << endl;
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}

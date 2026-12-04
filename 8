@@ -1,0 +1,20 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N;
+    cout << "N = ";
+    cin >> N;
+
+    for (int i = 1; i <= N; i++) {
+        long long factorial = 1; // Use long long for larger factorials
+        int current = i;
+        
+        while (current > 1) {
+            factorial *= current;
+            current--;
+        }
+        cout << i << "! = " << factorial << endl;
+    }
+    return 0;
+}
